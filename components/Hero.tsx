@@ -26,6 +26,12 @@ const Hero = () => {
               Hubungi Saya
             </a> */}
             <a
+              href={`${process.env.NODE_ENV === "production" ? "/herdian.github.io" : ""}/game/`}
+              className="px-6 py-3 text-sm font-semibold text-black rounded-md bg-cyan-500 hover:bg-cyan-400"
+            >
+              🎮 Mode Game
+            </a>
+            <a
               href="#projects"
               className="px-6 py-3 text-sm font-semibold transition-all border rounded-md text-cyan-600 dark:text-cyan-400 border-cyan-600 dark:border-cyan-400 hover:bg-gray-100 dark:hover:bg-gray-600 focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 focus:ring-offset-white dark:focus:ring-offset-black focus:outline-none"
             >
