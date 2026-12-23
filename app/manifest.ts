@@ -7,7 +7,7 @@ const BASE = process.env.NODE_ENV === "production" ? "/herdian.github.io" : "";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Hafiizh Herdian | Portofolio",
-    short_name: "Herdian",
+    short_name: "Herdian Portfolio",
     description: "Portofolio interaktif Hafiizh Herdian",
     start_url: `${BASE}/`,
     scope: `${BASE}/`,
