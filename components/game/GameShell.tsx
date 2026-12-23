@@ -104,8 +104,8 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
       )}
 
       {near && !open && (
-        <button onClick={() => setOpen(near)} className="absolute bottom-10 right-4 z-10 rounded-full bg-cyan-500 px-5 py-4 text-sm font-bold text-black">
-          Masuk {near.label}
+        <button onClick={() => setOpen(near)} className="absolute bottom-10 right-4 z-10 text-stone-900" style={small}>
+          <span className="-mx-1 -my-1 block px-2 text-sm font-bold">Masuk {near.label}</span>
         </button>
       )}
 
