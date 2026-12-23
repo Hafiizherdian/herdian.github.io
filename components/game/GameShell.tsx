@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Bridge } from "./scene";
 import type { Spot } from "./content";
-import { useBanner } from "./useBanner";
+import { useBanner, SPECIAL } from "./useBanner";
 import Joystick from "./Joystick";
 
 const ASSETS = `${process.env.NODE_ENV === "production" ? "/herdian.github.io" : ""}/game-assets`;
@@ -69,6 +69,14 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
     ...(banner ? { borderImage: `url(${banner}) 68 84 111 100 fill stretch` } : { backgroundColor: "#e3dcae" }),
   });
   const small = paper("17px 21px 28px 25px");
+  const special = useBanner(`${ASSETS}/special-paper.png`, SPECIAL);
+  const dialog: React.CSSProperties = {
+    borderStyle: "solid",
+    borderColor: "#e0b565",
+    borderWidth: "44px 55px 43px 55px",
+    imageRendering: "pixelated",
+    ...(special ? { borderImage: `url(${special}) 44 55 43 55 fill stretch` } : { backgroundColor: "#545b68" }),
+  };
 
   return (
     <div
@@ -88,14 +96,14 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
 
       {asking && (
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/60 p-3">
-          <div role="dialog" aria-modal="true" aria-label="Pilih mode" className="w-full max-w-sm text-center text-stone-900" style={paper("41px 50px 67px 60px")}>
+          <div role="dialog" aria-modal="true" aria-label="Pilih mode" className="w-full max-w-sm text-center text-stone-100" style={dialog}>
             <div className="-mx-5 -my-3">
               <h2 className="mb-2 text-lg font-bold">Selamat datang!</h2>
               <p className="mb-4 text-sm leading-6">Pilih mode tampilan portofolio saya</p>
-              <button autoFocus onClick={() => setAsking(false)} className="mb-2 w-full rounded-md border-2 border-stone-800 px-3 py-2 text-sm font-semibold">
+              <button autoFocus onClick={() => setAsking(false)} className="mb-2 w-full rounded-md border-2 border-amber-300 px-3 py-2 text-sm font-semibold">
                 Game
               </button>
-              <button onClick={onSkip} className="w-full rounded-md border-2 border-stone-800 px-3 py-2 text-sm font-semibold">
+              <button onClick={onSkip} className="w-full rounded-md border-2 border-amber-300 px-3 py-2 text-sm font-semibold">
                 Biasa
               </button>
             </div>
@@ -116,11 +124,11 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
             role="dialog"
             aria-modal="true"
             aria-label={open.title}
-            className="relative flex max-h-full w-full max-w-xl flex-col text-stone-900"
-            style={paper("41px 50px 67px 60px")}
+            className="relative flex max-h-full w-full max-w-xl flex-col text-stone-100"
+            style={dialog}
             onClick={(e) => e.stopPropagation()}
           >
-            <button aria-label="Tutup" onClick={close} className="absolute -right-8 -top-7 h-10 w-10 rounded-full border-2 border-stone-800 bg-red-500 text-lg font-bold text-white">
+            <button aria-label="Tutup" onClick={close} className="absolute -right-8 -top-7 h-10 w-10 rounded-full border-2 border-amber-300 bg-red-500 text-lg font-bold text-white">
               ✕
             </button>
             {/* margin negatif supaya teks memakai bagian kertas di area bingkai */}
@@ -131,9 +139,9 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
               ))}
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 {open.links?.map((a) => (
-                  <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-cyan-800 underline">{a.text}</a>
+                  <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-amber-300 underline">{a.text}</a>
                 ))}
-                <button autoFocus onClick={close} className="ml-auto rounded-md border-2 border-stone-800 px-3 py-1.5 text-sm font-semibold">Tutup</button>
+                <button autoFocus onClick={close} className="ml-auto rounded-md border-2 border-amber-300 px-3 py-1.5 text-sm font-semibold">Tutup</button>
               </div>
             </div>
           </div>
