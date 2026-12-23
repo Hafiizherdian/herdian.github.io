@@ -4,6 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Bridge } from "./scene";
 import type { Spot } from "./content";
+import { useBanner } from "./useBanner";
+
+const ASSETS = `${process.env.NODE_ENV === "production" ? "/herdian.github.io" : ""}/game-assets`;
+// angka setelah url = titik klik kursor
+const CURSOR = `url(${ASSETS}/cursor.png) 22 17, auto`;
+const POINTER = `url(${ASSETS}/pointer.png) 26 17, pointer`;
 
 const PAD = [
   { t: "▲", x: 0, y: -1, pos: "col-start-2 row-start-1" },
@@ -18,6 +24,7 @@ export default function GameShell() {
   const [open, setOpen] = useState<Spot | null>(null);
   const bridge = useRef<Bridge>({ pad: { x: 0, y: 0 }, paused: false, near: null, onNear: () => {}, onOpen: () => {}, interact: () => {} });
 
+  const banner = useBanner(`${ASSETS}/banner.png`);
   const close = useCallback(() => setOpen(null), []);
 
   useEffect(() => {
@@ -54,18 +61,33 @@ export default function GameShell() {
     };
   }, []);
 
+  // banner versi kecil untuk tombol dan petunjuk
+  const small: React.CSSProperties = {
+    borderStyle: "solid",
+    borderWidth: "17px 21px 28px 25px",
+    borderImage: `url(${banner}) 68 84 111 100 fill stretch`,
+    imageRendering: "pixelated",
+  };
+
   const move = (x: number, y: number) => () => (bridge.current.pad = { x, y });
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black text-white select-none">
+    <div
+      className="fixed inset-0 z-[100] bg-black text-white select-none [&_a]:[cursor:var(--pointer)] [&_button]:[cursor:var(--pointer)]"
+      style={{ cursor: CURSOR, "--pointer": POINTER } as React.CSSProperties}
+    >
       <div ref={host} className="h-full w-full" />
 
-      <Link href="/" className="absolute right-3 top-3 rounded-md bg-black/70 px-3 py-2 text-sm">
-        Lewati, lihat versi biasa
-      </Link>
-      <p className="absolute left-3 top-3 hidden rounded-md bg-black/70 px-3 py-2 text-sm md:block">
-        Jalan: WASD / panah · Masuk: E
-      </p>
+      {banner && (
+        <>
+          <Link href="/" className="absolute right-2 top-2 text-stone-900" style={small}>
+            <span className="-mx-2 -my-2 block text-sm font-bold">Lihat versi biasa</span>
+          </Link>
+          <p className="absolute left-2 top-2 hidden text-stone-900 md:block" style={small}>
+            <span className="-mx-2 -my-2 block text-sm font-bold">Jalan: WASD / panah · Masuk: E</span>
+          </p>
+        </>
+      )}
 
       <div className="absolute bottom-6 left-4 grid touch-none grid-cols-3 gap-1">
         {PAD.map((d) => (
@@ -83,17 +105,31 @@ export default function GameShell() {
         </button>
       )}
 
-      {open && (
-        <div role="dialog" aria-modal="true" aria-label={open.title} className="absolute inset-x-3 bottom-3 mx-auto max-h-[70%] max-w-xl overflow-y-auto rounded-xl border-4 border-cyan-500 bg-gray-950 p-5">
-          <h2 className="mb-3 text-xl font-bold text-cyan-400">{open.title}</h2>
-          {open.lines.map((l) => (
-            <p key={l} className="mb-2 text-sm leading-6">{l}</p>
-          ))}
-          <div className="mt-4 flex flex-wrap gap-3">
-            {open.links?.map((a) => (
-              <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="text-sm text-cyan-400 underline">{a.text}</a>
+      {open && banner && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={open.title}
+          className="absolute inset-x-2 bottom-2 mx-auto flex max-h-[80%] max-w-xl flex-col text-stone-900"
+          style={{
+            borderStyle: "solid",
+            borderWidth: "41px 50px 67px 60px",
+            borderImage: `url(${banner}) 68 84 111 100 fill stretch`,
+            imageRendering: "pixelated",
+          }}
+        >
+          {/* margin negatif supaya teks memakai bagian kertas di area bingkai */}
+          <div className="-mx-5 -my-3 min-h-0 overflow-y-auto">
+            <h2 className="mb-3 text-center text-lg font-bold">{open.title}</h2>
+            {open.lines.map((l) => (
+              <p key={l} className="mb-2 text-sm leading-6">{l}</p>
             ))}
-            <button autoFocus onClick={close} className="ml-auto rounded-md border border-cyan-500 px-4 py-2 text-sm">Tutup (Esc)</button>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {open.links?.map((a) => (
+                <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-cyan-800 underline">{a.text}</a>
+              ))}
+              <button autoFocus onClick={close} className="ml-auto rounded-md border-2 border-stone-800 px-3 py-1.5 text-sm font-semibold">Tutup (Esc)</button>
+            </div>
           </div>
         </div>
       )}

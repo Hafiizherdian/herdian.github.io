@@ -10,7 +10,7 @@ export type Spot = {
 
 export const SPOTS: Spot[] = [
   {
-    id: "about", label: "Rumah", x: 5, y: 5,
+    id: "about", label: "Home", x: 5, y: 5,
     title: "Tentang Saya",
     lines: ["Halo! Saya Hafiizh Herdian.", "Lulusan S1 Sistem Informasi Telkom University dengan fokus pada analisis data, pengembangan web, dan AI (Generative AI & Big Data)."],
   },
@@ -25,7 +25,7 @@ export const SPOTS: Spot[] = [
     ],
   },
   {
-    id: "projects", label: "Bengkel", x: 25, y: 5,
+    id: "projects", label: "Workshop", x: 25, y: 5,
     title: "Proyek",
     lines: [
       "Sistem Pembuatan Soal Otomatis: microservices dengan Gemini 1.5, Express, PostgreSQL, Next.js, Docker.",
@@ -46,7 +46,7 @@ export const SPOTS: Spot[] = [
   {
     id: "contact", label: "Kantor Pos", x: 25, y: 14,
     title: "Hubungi Saya",
-    lines: ["Ada tawaran kerja atau mau ngobrol? Kirim pesan ya."],
+    lines: ["Ada yang perlu dibicarakan? hubungi saya ya."],
     links: [
       { text: "Email", href: "mailto:hafiizh.herdian@gmail.com" },
       { text: "LinkedIn", href: "https://www.linkedin.com/in/hafiizh-herdian-89291b2a7" },
