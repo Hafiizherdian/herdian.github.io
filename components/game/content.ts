@@ -18,10 +18,11 @@ export const SPOTS: Spot[] = [
     id: "experience", label: "Kantor", x: 15, y: 5,
     title: "Pengalaman & Sertifikasi",
     lines: [
-      "Telkom Indonesia, Lab ISR (Agu-Sep 2024): model dan pipeline machine learning untuk evaluasi kualitas data.",
-      "Kimia Farma x Rakamin (Feb-Mar 2024): dashboard penjualan dengan Looker Studio dan SQL di GCP.",
-      "BNSP Associate Data Scientist (2025).",
-      "EPrT, Telkom University (2025): skor 520.",
+      "1. PT. Cakra Guna Karya Nusa, IT Staff (Des 2025 - Sekarang): membuat dashboard internal perusahaan untuk monitoring",
+      "2. Telkom Indonesia, Lab ISR (Agu-Sep 2024): model dan pipeline machine learning untuk evaluasi kualitas data.",
+      "3. Kimia Farma x Rakamin (Feb-Mar 2024): dashboard penjualan dengan Looker Studio dan SQL di GCP.",
+      "4. BNSP Associate Data Scientist (2025).",
+      "5. EPrT, Telkom University (2025): skor 520.",
     ],
   },
   {
@@ -36,11 +37,11 @@ export const SPOTS: Spot[] = [
   {
     id: "education", label: "Kampus", x: 5, y: 14,
     title: "Pendidikan",
-    lines: ["Telkom University, S1 Sistem Informasi (2018-2025), Bandung.", "IPK 3.00/4.0.", "Proyek akhir: web app microservices."],
+    lines: ["Telkom University, S1 Sistem Informasi (2018-2025), Bandung.", "IPK 3.00/4.0.", "Proyek akhir: web app microservices Sistem Pembuatan Soal Otomatis dengan Generative AI."],
   },
   {
     id: "skills", label: "Gudang Skill", x: 15, y: 14,
-    title: "Kemampuan",
+    title: "Skill",
     lines: ["Web: React, Next.js, Node.js, TypeScript, REST API.", "Data: SQL, Python, GCP, Looker Studio, ETL.", "Tools: Git, Docker, PostgreSQL."],
   },
   {

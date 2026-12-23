@@ -129,11 +129,11 @@ export class Town extends Phaser.Scene {
     if (this.bridge.paused) x = y = 0;
 
     const v = new Phaser.Math.Vector2(x, y).limit(1).scale(260);
-const { x: cx, y: cy } = this.hero.body.center;
-const step = (n: number) => (Math.abs(n) > 0.35 ? Math.sign(n) : 0);
-const ramp = rampVelocity(cx, cy, step(x), step(y), 260);
-this.hero.setVelocity(ramp?.x ?? v.x, ramp?.y ?? v.y);
-if (Math.abs(x) > 0.2) this.hero.setFlipX(x < 0);
+    const { x: cx, y: cy } = this.hero.body.center;
+    const step = (n: number) => (Math.abs(n) > 0.35 ? Math.sign(n) : 0);
+    const ramp = rampVelocity(cx, cy, step(x), step(y), 260);
+    this.hero.setVelocity(ramp?.x ?? v.x, ramp?.y ?? v.y);
+    if (Math.abs(x) > 0.2) this.hero.setFlipX(x < 0);
     this.hero.anims.play(x || y ? "run" : "idle", true);
     this.hero.setDepth(this.hero.y);
 
