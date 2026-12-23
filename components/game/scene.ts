@@ -120,11 +120,12 @@ export class Town extends Phaser.Scene {
     let y = (k.S.isDown || k.DOWN.isDown ? 1 : 0) - (k.W.isDown || k.UP.isDown ? 1 : 0) || p.y;
     if (this.bridge.paused) x = y = 0;
 
-    const v = new Phaser.Math.Vector2(x, y).normalize().scale(260);
-    const { x: cx, y: cy } = this.hero.body.center;
-    const ramp = rampVelocity(cx, cy, x, y, 260);
-    this.hero.setVelocity(ramp?.x ?? v.x, ramp?.y ?? v.y);
-    if (x) this.hero.setFlipX(x < 0); // sprite aslinya menghadap kanan
+    const v = new Phaser.Math.Vector2(x, y).limit(1).scale(260);
+const { x: cx, y: cy } = this.hero.body.center;
+const step = (n: number) => (Math.abs(n) > 0.35 ? Math.sign(n) : 0);
+const ramp = rampVelocity(cx, cy, step(x), step(y), 260);
+this.hero.setVelocity(ramp?.x ?? v.x, ramp?.y ?? v.y);
+if (Math.abs(x) > 0.2) this.hero.setFlipX(x < 0);
     this.hero.anims.play(x || y ? "run" : "idle", true);
     this.hero.setDepth(this.hero.y);
 
