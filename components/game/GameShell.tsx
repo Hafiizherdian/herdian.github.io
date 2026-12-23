@@ -72,7 +72,7 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black text-white select-none [&_a]:[cursor:var(--pointer)] [&_button]:[cursor:var(--pointer)]"
+      className="fixed inset-0 top-0 h-dvh z-[100] bg-black text-white select-none [&_a]:[cursor:var(--pointer)] [&_button]:[cursor:var(--pointer)]"
       style={{ cursor: CURSOR, "--pointer": POINTER } as React.CSSProperties}
     >
       <div ref={host} className="h-full w-full touch-none" />

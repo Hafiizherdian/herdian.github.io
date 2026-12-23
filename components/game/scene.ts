@@ -101,7 +101,15 @@ export class Town extends Phaser.Scene {
     cam.setBounds(0, 0, MAP_W, MAP_H).startFollow(this.hero, true, 0.12, 0.12);
 
     // peta selalu menutupi layar
-    const fit = () => cam.setZoom(Math.max(Math.min(1, this.scale.width / 640), this.scale.width / MAP_W, this.scale.height / MAP_H));
+    // zoom mengikuti sisi layar terpendek, supaya di HP kamera masih bisa mengikuti karakter
+    const fit = () => {
+      const { width, height } = this.scale;
+      // landscape dibuat lebih jauh karena tinggi layar HP sempit
+      const base = width > height
+        ? Phaser.Math.Clamp(height / 640, 0.55, 1)
+        : Phaser.Math.Clamp(width / 480, 0.65, 1);
+      cam.setZoom(Math.max(base, width / MAP_W, height / MAP_H));
+    };
     fit();
     this.scale.on("resize", fit);
     this.events.once("destroy", () => this.scale.off("resize", fit));
