@@ -5,8 +5,8 @@ const T = 64;
 // [nama file, lebar frame, tinggi frame, fps (0 = gambar diam)]
 const SHEETS: [string, number, number, number][] = [
   ["bush2", 128, 128, 8], ["bush3", 128, 128, 8], ["tree2", 192, 256, 7], ["tree3", 192, 192, 7],
-  ["waterrock", 64, 64, 8], ["duck", 32, 32, 4], 
-  ["warrior", 192, 192, 8], ["monk", 192, 192, 7], ["archer", 192, 192, 7], ["courier", 192, 192, 10],
+  ["waterrock", 64, 64, 8], ["duck", 32, 32, 4],
+  ...[2, 3, 5, 6, 7, 8].map((n): [string, number, number, number] => [`cloud-${n}`, 576, 256, 0]),
   ["rock1", 64, 64, 0], ["rock2", 64, 64, 0], ["stump", 192, 256, 0], ["gold", 128, 128, 0],
   ["cloud1", 576, 256, 0], ["cloud2", 576, 256, 0],
 ];
@@ -27,12 +27,10 @@ export function addDecor(scene: Phaser.Scene, mapW: number, mapH: number) {
     return s;
   };
 
-  // laut di sekeliling pulau, dengan buih di tepi
+  // laut di sekeliling pulau
   const sea = 192;
   scene.add.tileSprite(-sea, -sea, mapW + sea * 2, mapH + sea * 2, "water").setOrigin(0).setDepth(-5);
-//   for (let x = T / 2; x < mapW; x += T) [20, mapH - 20].forEach((y) => scene.add.sprite(x, y, "foam").setDepth(-4).play("foam"));
-//   for (let y = T / 2; y < mapH; y += T) [20, mapW - 20].forEach((x) => scene.add.sprite(x, y, "foam").setDepth(-4).play("foam"));
-  [[-1.5, 3], [-1, 14], [7, -1.2], [23, -1], [32.3, 7], [32, 17], [12, 21.3], [27, 21]].forEach(([x, y]) => put("waterrock", x, y));
+  [[-1.5, 3], [-1, 14], [7, -1.2], [23, -1], [45.3, 7], [45, 16], [12, 21.3], [27, 21]].forEach(([x, y]) => put("waterrock", x, y));
 
   // hutan kecil dan batu
   [[3.3, 3.2], [27.8, 3.4], [3, 11.8], [27.5, 12]].forEach(([x, y]) => put("tree2", x, y, 0.92));
@@ -44,19 +42,6 @@ export function addDecor(scene: Phaser.Scene, mapW: number, mapH: number) {
   [[23.5, 10.5], [24.5, 11.3]].forEach(([x, y]) => put("stump", x, y, 0.85));
   [[28, 4.6], [28.8, 5.3]].forEach(([x, y]) => put("gold", x, y));
 
-  // penduduk desa
-  put("warrior", 18.3, 5.6);
-  put("monk", 7.2, 14.6);
-  put("archer", 18, 14.4);
-
-  // kurir bolak-balik di jalan bawah
-  const courier = put("courier", 19, 15.7);
-  scene.tweens.add({
-    targets: courier, x: 27 * T, duration: 6000, yoyo: true, repeat: -1, hold: 800, repeatDelay: 800,
-    onYoyo: () => courier.setFlipX(true),
-    onRepeat: () => courier.setFlipX(false),
-  });
-
   // bebek berenang
   const duck = put("duck", 4, -0.8).setScale(1.5);
   scene.tweens.add({
@@ -65,11 +50,21 @@ export function addDecor(scene: Phaser.Scene, mapW: number, mapH: number) {
     onRepeat: () => duck.setFlipX(false),
   });
 
-  // awan melintas
-  [["cloud1", 3], ["cloud2", 11], ["cloud1", 17]].forEach(([key, row], i) => {
-    const cloud = scene.add.image(-600, Number(row) * T, String(key)).setAlpha(0.45).setDepth(mapH + 10);
-    scene.tweens.add({ targets: cloud, x: mapW + 600, duration: 60000, delay: i * 4000, repeat: -1 })
-      .seek((i + 1) * 15000);
+  // bukit timur
+  [[30.8, 2], [42.3, 4], [33, 1.5], [42.3, 13], [32, 12], [42, 16]].forEach(([x, y]) => put("tree2", x, y, 0.92));
+  [[30.3, 4], [41, 1.5], [34.5, 4.8], [39.5, 13]].forEach(([x, y]) => put("bush3", x, y));
+  [[38, 4.7], [36, 12], [31, 18.3]].forEach(([x, y]) => put("rock2", x, y));
+  [[39.3, 0.8], [35.6, 0.8]].forEach(([x, y]) => put("gold", x, y));
+
+  // awan melintas: [gambar, baris, detik untuk sekali lewat, posisi awal 0..1]
+  const clouds: [string, number, number, number][] = [
+    ["cloud1", 2, 80, 0.1], ["cloud-2", 5, 110, 0.5], ["cloud2", 8, 95, 0.8], ["cloud-3", 11, 70, 0.3],
+    ["cloud-5", 14, 120, 0.65], ["cloud-6", 17, 90, 0.05], ["cloud-7", 0, 100, 0.4], ["cloud-8", 9, 130, 0.95],
+    ["cloud-2", 19, 85, 0.75], ["cloud-5", 3, 105, 0.7],
+  ];
+  clouds.forEach(([key, row, seconds, start]) => {
+    const cloud = scene.add.image(-600, row * T, key).setAlpha(0.4).setDepth(mapH + 10);
+    scene.tweens.add({ targets: cloud, x: mapW + 600, duration: seconds * 1000, repeat: -1 }).seek(start * seconds * 1000);
   });
 
   // kamera boleh sedikit melewati pulau supaya lautnya kelihatan

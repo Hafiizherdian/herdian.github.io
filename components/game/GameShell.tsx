@@ -89,7 +89,7 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
         <span className="-mx-2 -my-2 block text-sm font-bold">Lihat versi biasa</span>
       </Link>
       <p className="absolute left-2 top-2 hidden text-stone-900 md:block" style={small}>
-        <span className="-mx-2 -my-2 block text-sm font-bold">Jalan: WASD / panah · Masuk: E</span>
+        <span className="-mx-2 -my-2 block text-sm font-bold">Jalan: WASD / panah · Masuk/Bicara: E</span>
       </p>
 
       <Joystick onMove={move} />
@@ -113,7 +113,7 @@ export default function GameShell({ onSkip }: { onSkip?: () => void }) {
 
       {near && !open && (
         <button onClick={() => setOpen(near)} className="absolute bottom-10 right-4 z-10 text-amber-100" style={dialog}>
-          <span className="-mx-1 -my-1 block px-2 text-sm font-bold">Masuk {near.label}</span>
+          <span className="-mx-1 -my-1 block px-2 text-sm font-bold">{near.talk ? "Bicara:" : "Masuk"} {near.label}</span>
         </button>
       )}
 

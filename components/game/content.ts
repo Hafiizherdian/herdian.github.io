@@ -1,6 +1,7 @@
 export type Spot = {
   id: string;
   label: string;
+  talk?: boolean; // true untuk NPC
   x: number; // posisi pintu, dalam tile
   y: number;
   title: string;
@@ -26,7 +27,7 @@ export const SPOTS: Spot[] = [
     ],
   },
   {
-    id: "projects", label: "Workshop", x: 25, y: 5,
+    id: "projects", label: "Workshop", x: 37, y: 2,
     title: "Proyek",
     lines: [
       "Sistem Pembuatan Soal Otomatis: microservices dengan Gemini 1.5, Express, PostgreSQL, Next.js, Docker.",
@@ -35,7 +36,7 @@ export const SPOTS: Spot[] = [
     links: [{ text: "Video demo", href: "https://www.youtube.com/watch?v=Y2YqQ2c14RA" }],
   },
   {
-    id: "education", label: "Kampus", x: 5, y: 14,
+    id: "education", label: "Kampus", x: 37, y: 14,
     title: "Pendidikan",
     lines: ["Telkom University, S1 Sistem Informasi (2018-2025), Bandung.", "IPK 3.00/4.0.", "Proyek akhir: web app microservices Sistem Pembuatan Soal Otomatis dengan Generative AI."],
   },

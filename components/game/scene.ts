@@ -1,12 +1,13 @@
 import * as Phaser from "phaser";
 import { SPOTS, type Spot } from "./content";
 import { addDecor, preloadDecor } from "./decor";
-import { buildTerrain, preloadTerrain, rampVelocity } from "./terrain";
+import { buildTerrain, preloadTerrain, rampVelocity, COLS, ROWS } from "./terrain";
+import { createNpcs, preloadNpcs } from "./npc";
 
 const T = 64;
 const ART_BOTTOM: Record<string, number> = { about: 173, experience: 249, projects: 245, education: 310, skills: 240, contact: 230 };
-export const MAP_W = 31 * T;
-export const MAP_H = 20 * T;
+export const MAP_W = COLS * T;
+export const MAP_H = ROWS * T;
 
 export type Bridge = {
   pad: { x: number; y: number }; // tombol sentuh
@@ -22,6 +23,7 @@ const BASE = process.env.NODE_ENV === "production" ? "/herdian.github.io" : "";
 export class Town extends Phaser.Scene {
   private hero!: Phaser.Types.Physics.Arcade.SpriteWithDynamicBody;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
+  private npcs!: ReturnType<typeof createNpcs>;
 
   constructor(private bridge: Bridge) {
     super("town");
@@ -39,6 +41,7 @@ export class Town extends Phaser.Scene {
     this.load.image("water", "water.png");
     preloadDecor(this);
     preloadTerrain(this);
+    preloadNpcs(this);
     SPOTS.forEach((s) => this.load.image(s.id, `${s.id}.png`));
   }
 
@@ -113,6 +116,7 @@ export class Town extends Phaser.Scene {
     fit();
     this.scale.on("resize", fit);
     this.events.once("destroy", () => this.scale.off("resize", fit));
+    this.npcs = createNpcs(this, MAP_H);
 
     addDecor(this, MAP_W, MAP_H);
 
@@ -122,7 +126,7 @@ export class Town extends Phaser.Scene {
     };
   }
 
-  update() {
+  update(_time: number, delta: number) {
     const k = this.keys, p = this.bridge.pad;
     let x = (k.D.isDown || k.RIGHT.isDown ? 1 : 0) - (k.A.isDown || k.LEFT.isDown ? 1 : 0) || p.x;
     let y = (k.S.isDown || k.DOWN.isDown ? 1 : 0) - (k.W.isDown || k.UP.isDown ? 1 : 0) || p.y;
@@ -137,7 +141,8 @@ export class Town extends Phaser.Scene {
     this.hero.anims.play(x || y ? "run" : "idle", true);
     this.hero.setDepth(this.hero.y);
 
-    const near = SPOTS.find((s) => Phaser.Math.Distance.Between(this.hero.x, this.hero.y, s.x * T + T / 2, s.y * T + 16) < 60) ?? null;
+    const npc = this.npcs.update(this.hero, delta);
+    const near = SPOTS.find((s) => Phaser.Math.Distance.Between(this.hero.x, this.hero.y, s.x * T + T / 2, s.y * T + 16) < 60) ?? npc;
     if (near !== this.bridge.near) {
       this.bridge.near = near;
       this.bridge.onNear(near);
