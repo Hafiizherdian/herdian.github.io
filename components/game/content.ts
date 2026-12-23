@@ -44,7 +44,7 @@ export const SPOTS: Spot[] = [
     lines: ["Web: React, Next.js, Node.js, TypeScript, REST API.", "Data: SQL, Python, GCP, Looker Studio, ETL.", "Tools: Git, Docker, PostgreSQL."],
   },
   {
-    id: "contact", label: "Kantor Pos", x: 25, y: 14,
+    id: "contact", label: "Guild", x: 25, y: 14,
     title: "Hubungi Saya",
     lines: ["Ada yang perlu dibicarakan? hubungi saya ya."],
     links: [
